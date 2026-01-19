@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <link rel="stylesheet" href="assets/css/theme.css">
     <style>
-        /* garantir que o conteúdo não fique atrás do header fixo; aumentar espaço para flash/form */
-        body { padding-top:96px !important; }
+        /* header não fixo: não precisa de padding extra no topo */
+        body { padding-top:0 !important; }
         body[data-rota="login"] { padding-top:0 !important; }
-        .site-header{position:fixed;top:0;left:0;width:100%;text-align:center;padding:18px 12px;min-height:72px;height:auto;display:flex;align-items:center;justify-content:center;border-bottom:1px solid rgba(0,0,0,0.04);background:rgba(255,255,255,0.02);backdrop-filter:blur(4px);z-index:1200}
+        .site-header{position:static;width:100%;text-align:center;padding:18px 12px;min-height:96px;height:auto;display:flex;align-items:center;justify-content:center;border-bottom:1px solid rgba(0,0,0,0.04);background:rgba(255,255,255,0.02);backdrop-filter:blur(4px)}
         .site-header h1{color:var(--primary, #0b3d91);margin:0;font-size:clamp(28px, 3vw, 40px);font-weight:800;line-height:1.1}
-        .site-brand{display:flex;align-items:center;justify-content:center;gap:12px}
-        .site-logo{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 10px 22px rgba(11,61,145,0.12))}
+        .site-brand{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:100%}
+        .site-logo{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 10px 22px rgba(11,61,145,0.12))}
 
         /* Botão global "Voltar para Home" (reposicionado via JS para combinar com cada tela) */
         .global-home-wrap{display:flex;gap:10px;margin:0 0 16px 0}
@@ -22,13 +22,19 @@
         .global-home-btn:active{transform:translateY(1px)}
 
         @media (max-width: 560px) {
-            body { padding-top:112px !important; }
+            body { padding-top:0 !important; }
             body[data-rota="login"] { padding-top:0 !important; }
             .site-header{padding:14px 10px}
-            .site-header h1{font-size:22px}
-            .site-logo{width:34px;height:34px}
+            .site-brand{padding-left:70px;padding-right:12px}
+            .site-header h1{font-size:15px;line-height:1.15}
+            .site-header{min-height:84px}
+            .site-logo{left:10px;width:56px;height:56px}
             .global-home-wrap{margin:0 0 14px 0}
             .global-home-btn{padding:9px 12px;font-size:13px}
+        }
+
+        @media (max-width: 380px) {
+            .site-header h1{font-size:14px}
         }
         .flash-success, .flash-error {
             max-width:1100px;
@@ -71,7 +77,7 @@ $rotaAtual = $_GET['rota'] ?? null;
 <header class="site-header">
     <div class="site-brand">
         <img class="site-logo" src="assets/img/logo.png" alt="Logo">
-        <h1>Sistema De Gerenciamento De Estoque</h1>
+        <h1>Sistema De Gerenciamento De EPIs e EPC</h1>
     </div>
 </header>
 <?php endif; ?>

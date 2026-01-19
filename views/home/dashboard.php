@@ -26,14 +26,14 @@ body {
 
 .dashboard-container {
     max-width: 1100px;
-    margin: 48px auto 0 auto;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 28px;
-    padding: 0 16px;
-    min-height: calc(100vh - 160px);
+    padding: 24px 16px 0;
+    min-height: calc(100vh - 220px);
 }
 
 
@@ -57,7 +57,7 @@ body {
 }
 
 .dashboard-header h2 {
-    font-size: 48px;
+    font-size: clamp(28px, 4.5vw, 48px);
     color: var(--primary);
     font-weight: 700;
     margin-bottom: 15px;
@@ -217,8 +217,18 @@ body {
         padding: 20px;
     }
 
+    .dashboard-container {
+        padding-top: 16px;
+        gap: 20px;
+        min-height: auto;
+    }
+
+    .dashboard-header {
+        padding: 24px;
+    }
+
     .dashboard-header h2 {
-        font-size: 32px;
+        font-size: clamp(26px, 7vw, 32px);
     }
 
     .welcome-text {
@@ -228,6 +238,16 @@ body {
     .cards-grid {
         grid-template-columns: 1fr;
         gap: 20px;
+    }
+}
+
+@media (max-width: 420px) {
+    .dashboard-header {
+        padding: 18px;
+    }
+
+    .card {
+        padding: 22px;
     }
 }
 </style>
